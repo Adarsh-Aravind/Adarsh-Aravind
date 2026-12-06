@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="916" height="140" viewBox="0 0 916 140" role="img" aria-labelledby="title">
 <title id="title">thanks for stopping by — let&#x27;s build something</title>
 <style>
-text{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif} .mono{font-family:ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace}
+text{font-family:Geist,-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif} .mono{font-family:'Geist Mono',ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace}
 @keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 .rise{animation:rise .8s ease both}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
@@ -11,10 +11,10 @@ text{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helveti
 @keyframes type46{0%{transform:translateX(0);animation-timing-function:steps(46,end)}45%,88%{transform:translateX(441.6px);animation-timing-function:steps(46,end)}100%{transform:translateX(0)}}</style>
 <defs><clipPath id="c"><rect width="916" height="140" rx="14"/></clipPath></defs>
 <g class="rise"><g clip-path="url(#c)">
-<rect width="916" height="140" fill="#010409"/>
-<g style="animation:drift 11s linear infinite"><path d="M0 104 q57.25 -12 114.5 0 t114.5 0 q57.25 -12 114.5 0 t114.5 0 q57.25 -12 114.5 0 t114.5 0 q57.25 -12 114.5 0 t114.5 0 q57.25 -12 114.5 0 t114.5 0 q57.25 -12 114.5 0 t114.5 0 q57.25 -12 114.5 0 t114.5 0 q57.25 -12 114.5 0 t114.5 0 V140 H0 Z" fill="#7ee787" fill-opacity=".14"/></g>
-<text class="mono" x="237" y="72" font-size="16" fill="#c9d1d9" textLength="441.6" lengthAdjust="spacingAndGlyphs">thanks for stopping by — let&#x27;s build something</text>
-<g style="animation:type46 6s infinite"><rect x="237" y="56" width="465.6" height="24" fill="#010409"/><rect x="238" y="58" width="9" height="18" fill="#7ee787" class="blink"/></g>
+<rect width="916" height="140" fill="#0c0c0e"/>
+<g style="animation:drift 11s linear infinite"><path d="M0 104 q57.25 -12 114.5 0 t114.5 0 q57.25 -12 114.5 0 t114.5 0 q57.25 -12 114.5 0 t114.5 0 q57.25 -12 114.5 0 t114.5 0 q57.25 -12 114.5 0 t114.5 0 q57.25 -12 114.5 0 t114.5 0 q57.25 -12 114.5 0 t114.5 0 q57.25 -12 114.5 0 t114.5 0 V140 H0 Z" fill="#ff4d1f" fill-opacity=".14"/></g>
+<text class="mono" x="237" y="72" font-size="16" fill="#c8cbd2" textLength="441.6" lengthAdjust="spacingAndGlyphs">thanks for stopping by — let&#x27;s build something</text>
+<g style="animation:type46 6s infinite"><rect x="237" y="56" width="465.6" height="24" fill="#0c0c0e"/><rect x="238" y="58" width="9" height="18" fill="#ff4d1f" class="blink"/></g>
 </g>
-<rect x=".5" y=".5" width="915" height="139" rx="14" fill="none" stroke="#30363d"/></g>
+<rect x=".5" y=".5" width="915" height="139" rx="14" fill="none" stroke="#26262b"/></g>
 </svg>

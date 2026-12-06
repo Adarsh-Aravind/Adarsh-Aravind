@@ -39,12 +39,14 @@ PROJECTS = [  # (repo, short description)
 ]
 
 # ── LOOK ───────────────────────────────────────────────────────────────────
-ACCENT = "#7ee787"
-BG, CARD, LINE, TEXT, MUTED, LINK = "#010409", "#161b22", "#30363d", "#e6edf3", "#8b949e", "#79c0ff"
-SANS = "-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif"
-MONO = "ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace"
+# Synced with adarsharavind.com (style.css :root): one accent on a near-black ground
+ACCENT = "#ff4d1f"
+BG, CARD, LINE, TEXT, MUTED, LINK = "#0c0c0e", "#141417", "#26262b", "#e6e8ec", "#9a9ea8", "#ff6a42"
+DIM = "#c8cbd2"
+SANS = "Geist,-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif"
+MONO = "'Geist Mono',ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace"
 W = 916
-LEVELS = ["#161b22", "#0e4429", "#006d32", "#26a641", "#39d353"]
+LEVELS = ["#1c1c20", "#3d1a10", "#7a2810", "#c23a15", "#ff4d1f"]
 LANG_COLORS = {
     "TypeScript": "#3178c6", "Python": "#3572a5", "JavaScript": "#f1e05a", "Rust": "#dea584",
     "Kotlin": "#a97bff", "Java": "#b07219", "C": "#555555", "C#": "#178600", "HTML": "#e34c26",
@@ -136,7 +138,7 @@ def typed(x, y, text, size, char_w, cover, duration, cursor_h):
     n = len(text)
     width = round(n * char_w, 1)
     return (
-        f'<text class="mono" x="{x}" y="{y}" font-size="{size}" fill="#c9d1d9" textLength="{width}" '
+        f'<text class="mono" x="{x}" y="{y}" font-size="{size}" fill="{DIM}" textLength="{width}" '
         f'lengthAdjust="spacingAndGlyphs">{esc(text)}</text>\n'
         f'<g style="animation:type{n} {duration}s infinite">'
         f'<rect x="{x}" y="{y - size}" width="{width + 24}" height="{size + 8}" fill="{cover}"/>'
@@ -163,7 +165,7 @@ def banner():
 <g style="animation:drift 9s linear infinite"><path d="{wave(10, 152.67, 238, W * 2, h)}" fill="{ACCENT}" fill-opacity=".16"/></g>
 <text class="mono" x="40" y="58" font-size="14" fill="{MUTED}">~/{esc(USER)} $ whoami</text>
 <text x="40" y="118" font-size="50" font-weight="700" fill="{TEXT}" letter-spacing="-1">Hi, I'm <tspan fill="{ACCENT}">{esc(NAME)}</tspan></text>
-<text x="40" y="154" font-size="16" fill="#c9d1d9">{esc(SUBTITLE)}</text>
+<text x="40" y="154" font-size="16" fill="{DIM}">{esc(SUBTITLE)}</text>
 {line}</g>
 <rect x=".5" y=".5" width="{W - 1}" height="{h - 1}" rx="14" fill="none" stroke="{LINE}"/></g>"""
     return svg(W, h, f"Hi, I'm {NAME}. {SUBTITLE}. {TAGLINE[2:]}", css, body)
@@ -181,7 +183,7 @@ def stack():
         tiles.append(
             f'<g style="animation:bob 3.2s ease-in-out {i * 0.22:.2f}s infinite">'
             f'<rect x="{x + .5}" y="10.5" width="{tw - 1:.1f}" height="80" rx="10" fill="{CARD}" stroke="{LINE}"/>'
-            f'<text class="mono" x="{cx}" y="50" font-size="20" font-weight="700" fill="{color}" text-anchor="middle">{esc(mono)}</text>'
+            f'<text class="mono" x="{cx}" y="50" font-size="20" font-weight="700" fill="{ACCENT}" text-anchor="middle">{esc(mono)}</text>'
             f'<text x="{cx}" y="74" font-size="12" fill="{MUTED}" text-anchor="middle">{esc(name)}</text></g>'
         )
     return svg(W, h, "Tech stack: " + ", ".join(s[1] for s in STACK), css, f'<g class="rise">{"".join(tiles)}</g>')
@@ -216,7 +218,7 @@ def stats(d):
                     f'<text class="mono" x="{cw - 152}" y="{y}" font-size="14" fill="{TEXT}" text-anchor="end">{value}</text>')
     rcx, rcy = cw - 76, h / 2
     left.append(
-        f'<circle cx="{rcx}" cy="{rcy}" r="40" fill="none" stroke="#21262d" stroke-width="8"/>'
+        f'<circle cx="{rcx}" cy="{rcy}" r="40" fill="none" stroke="{LINE}" stroke-width="8"/>'
         f'<circle cx="{rcx}" cy="{rcy}" r="40" fill="none" stroke="{ACCENT}" stroke-width="8" stroke-linecap="round" '
         f'stroke-dasharray="251" transform="rotate(-90 {rcx} {rcy})" style="animation:ring 6s ease-in-out infinite"/>'
         f'<text x="{rcx}" y="{rcy + 4}" font-size="22" font-weight="700" fill="{TEXT}" text-anchor="middle">{d["contributions"]}</text>'
@@ -238,7 +240,7 @@ def stats(d):
     right = (f'<rect x=".5" y=".5" width="{cw - 1}" height="{h - 1}" rx="12" fill="{CARD}" stroke="{LINE}"/>'
              f'<text x="24" y="40" font-size="16" font-weight="700" fill="{ACCENT}">Most used languages</text>'
              f'<defs><clipPath id="bar"><rect x="24" y="62" width="{bw}" height="10" rx="5"/></clipPath></defs>'
-             f'<rect x="24" y="62" width="{bw}" height="10" rx="5" fill="#21262d"/>'
+             f'<rect x="24" y="62" width="{bw}" height="10" rx="5" fill="{LINE}"/>'
              f'<g clip-path="url(#bar)"><g class="bar">{"".join(segs)}</g></g>{"".join(legend)}')
     body = (f'<g class="rise">{"".join(left)}</g>'
             f'<g transform="translate({cw + 16} 0)"><g class="rise" style="animation-delay:.15s">{right}</g></g>')
@@ -267,7 +269,7 @@ def contributions(d):
     for i, c in enumerate(LEVELS):
         legend.append(f'<rect x="{lx + i * 15}" y="{h - 30}" width="11" height="11" rx="3" fill="{c}"/>')
     legend.append(f'<text x="{lx + 5 * 15 + 4}" y="{h - 20}" font-size="12" fill="{MUTED}">More</text>')
-    body = (f'<g class="rise"><rect x=".5" y=".5" width="{W - 1}" height="{h - 1}" rx="12" fill="#0d1117" stroke="{LINE}"/>'
+    body = (f'<g class="rise"><rect x=".5" y=".5" width="{W - 1}" height="{h - 1}" rx="12" fill="{BG}" stroke="{LINE}"/>'
             f'<text x="24" y="36" font-size="14" fill="{MUTED}">{d["contributions"]} contributions in the last year</text>'
             f'{"".join(cells)}{"".join(legend)}</g>')
     return svg(W, h, f"{d['contributions']} contributions in the last year", css, body)

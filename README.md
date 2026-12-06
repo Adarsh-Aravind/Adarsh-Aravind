@@ -3,10 +3,10 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Adarsh-Aravind?tab=followers"><img src="https://img.shields.io/github/followers/Adarsh-Aravind?label=followers&labelColor=21262d&color=7ee787&style=flat-square" alt="GitHub followers"></a>
-  <img src="https://img.shields.io/badge/based%20in-Alappuzha%2C%20Kerala-7ee787?labelColor=21262d&style=flat-square" alt="Based in Alappuzha, Kerala">
-  <img src="https://img.shields.io/badge/open%20to-Full--time%20%C2%B7%20Freelance-7ee787?labelColor=21262d&style=flat-square" alt="Open to full-time and freelance roles">
-  <a href="https://adarsharavind.com"><img src="https://img.shields.io/badge/portfolio-adarsharavind.com-7ee787?labelColor=21262d&style=flat-square" alt="Portfolio: adarsharavind.com"></a>
+  <a href="https://github.com/Adarsh-Aravind?tab=followers"><img src="https://img.shields.io/github/followers/Adarsh-Aravind?label=followers&labelColor=141417&color=ff4d1f&style=flat-square" alt="GitHub followers"></a>
+  <img src="https://img.shields.io/badge/based%20in-Alappuzha%2C%20Kerala-ff4d1f?labelColor=141417&style=flat-square" alt="Based in Alappuzha, Kerala">
+  <img src="https://img.shields.io/badge/open%20to-Full--time%20%C2%B7%20Freelance-ff4d1f?labelColor=141417&style=flat-square" alt="Open to full-time and freelance roles">
+  <a href="https://adarsharavind.com"><img src="https://img.shields.io/badge/portfolio-adarsharavind.com-ff4d1f?labelColor=141417&style=flat-square" alt="Portfolio: adarsharavind.com"></a>
 </p>
 
 ## About me
@@ -45,11 +45,11 @@
 <img src="assets/footer.svg" width="100%" alt="Thanks for stopping by, let's build something">
 
 <p align="center">
-  <a href="https://adarsharavind.com"><img src="https://img.shields.io/badge/Portfolio-0d1117?style=flat-square&logo=googlechrome&logoColor=7ee787" alt="Portfolio"></a>
-  <a href="https://linkedin.com/in/adarsharavind"><img src="https://img.shields.io/badge/LinkedIn-0d1117?style=flat-square&logo=linkedin&logoColor=7ee787" alt="LinkedIn"></a>
-  <a href="https://behance.net/adarsharavind"><img src="https://img.shields.io/badge/Behance-0d1117?style=flat-square&logo=behance&logoColor=7ee787" alt="Behance"></a>
-  <a href="https://instagram.com/aadarsharavind"><img src="https://img.shields.io/badge/Instagram-0d1117?style=flat-square&logo=instagram&logoColor=7ee787" alt="Instagram"></a>
-  <a href="https://x.com/iiTzN0V4"><img src="https://img.shields.io/badge/X-0d1117?style=flat-square&logo=x&logoColor=7ee787" alt="X"></a>
+  <a href="https://adarsharavind.com"><img src="https://img.shields.io/badge/Portfolio-0c0c0e?style=flat-square&logo=googlechrome&logoColor=ff4d1f" alt="Portfolio"></a>
+  <a href="https://linkedin.com/in/adarsharavind"><img src="https://img.shields.io/badge/LinkedIn-0c0c0e?style=flat-square&logo=linkedin&logoColor=ff4d1f" alt="LinkedIn"></a>
+  <a href="https://behance.net/adarsharavind"><img src="https://img.shields.io/badge/Behance-0c0c0e?style=flat-square&logo=behance&logoColor=ff4d1f" alt="Behance"></a>
+  <a href="https://instagram.com/aadarsharavind"><img src="https://img.shields.io/badge/Instagram-0c0c0e?style=flat-square&logo=instagram&logoColor=ff4d1f" alt="Instagram"></a>
+  <a href="https://x.com/iiTzN0V4"><img src="https://img.shields.io/badge/X-0c0c0e?style=flat-square&logo=x&logoColor=ff4d1f" alt="X"></a>
 </p>
 
 <!-- The SVGs in assets/ are rebuilt every day by .github/workflows/refresh-readme.yml (scripts/generate.py). -->

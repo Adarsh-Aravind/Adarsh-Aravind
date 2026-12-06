@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="916" height="270" viewBox="0 0 916 270" role="img" aria-labelledby="title">
 <title id="title">Hi, I&#x27;m Adarsh Aravind. AI &amp; ML developer · Data science · Designer — Alappuzha, Kerala. trains the model. designs what you see.</title>
 <style>
-text{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif} .mono{font-family:ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace}
+text{font-family:Geist,-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif} .mono{font-family:'Geist Mono',ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace}
 @keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 .rise{animation:rise .8s ease both}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
@@ -11,14 +11,14 @@ text{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helveti
 @keyframes type41{0%{transform:translateX(0);animation-timing-function:steps(41,end)}45%,88%{transform:translateX(442.8px);animation-timing-function:steps(41,end)}100%{transform:translateX(0)}}</style>
 <defs><clipPath id="c"><rect width="916" height="270" rx="14"/></clipPath></defs>
 <g class="rise"><g clip-path="url(#c)">
-<rect width="916" height="270" fill="#010409"/>
-<g style="animation:drift 14s linear infinite"><path d="M0 222 q57.25 -14 114.5 0 t114.5 0 q57.25 -14 114.5 0 t114.5 0 q57.25 -14 114.5 0 t114.5 0 q57.25 -14 114.5 0 t114.5 0 q57.25 -14 114.5 0 t114.5 0 q57.25 -14 114.5 0 t114.5 0 q57.25 -14 114.5 0 t114.5 0 q57.25 -14 114.5 0 t114.5 0 V270 H0 Z" fill="#7ee787" fill-opacity=".08"/></g>
-<g style="animation:drift 9s linear infinite"><path d="M0 238 q38.1675 -10 76.335 0 t76.335 0 q38.1675 -10 76.335 0 t76.335 0 q38.1675 -10 76.335 0 t76.335 0 q38.1675 -10 76.335 0 t76.335 0 q38.1675 -10 76.335 0 t76.335 0 q38.1675 -10 76.335 0 t76.335 0 q38.1675 -10 76.335 0 t76.335 0 q38.1675 -10 76.335 0 t76.335 0 q38.1675 -10 76.335 0 t76.335 0 q38.1675 -10 76.335 0 t76.335 0 q38.1675 -10 76.335 0 t76.335 0 q38.1675 -10 76.335 0 t76.335 0 V270 H0 Z" fill="#7ee787" fill-opacity=".16"/></g>
-<text class="mono" x="40" y="58" font-size="14" fill="#8b949e">~/Adarsh-Aravind $ whoami</text>
-<text x="40" y="118" font-size="50" font-weight="700" fill="#e6edf3" letter-spacing="-1">Hi, I'm <tspan fill="#7ee787">Adarsh Aravind</tspan></text>
-<text x="40" y="154" font-size="16" fill="#c9d1d9">AI &amp; ML developer · Data science · Designer — Alappuzha, Kerala</text>
-<text class="mono" x="40" y="196" font-size="18" fill="#c9d1d9" textLength="442.8" lengthAdjust="spacingAndGlyphs">&gt; trains the model. designs what you see.</text>
-<g style="animation:type41 7s infinite"><rect x="40" y="178" width="466.8" height="26" fill="#010409"/><rect x="41" y="180" width="9" height="20" fill="#7ee787" class="blink"/></g>
+<rect width="916" height="270" fill="#0c0c0e"/>
+<g style="animation:drift 14s linear infinite"><path d="M0 222 q57.25 -14 114.5 0 t114.5 0 q57.25 -14 114.5 0 t114.5 0 q57.25 -14 114.5 0 t114.5 0 q57.25 -14 114.5 0 t114.5 0 q57.25 -14 114.5 0 t114.5 0 q57.25 -14 114.5 0 t114.5 0 q57.25 -14 114.5 0 t114.5 0 q57.25 -14 114.5 0 t114.5 0 V270 H0 Z" fill="#ff4d1f" fill-opacity=".08"/></g>
+<g style="animation:drift 9s linear infinite"><path d="M0 238 q38.1675 -10 76.335 0 t76.335 0 q38.1675 -10 76.335 0 t76.335 0 q38.1675 -10 76.335 0 t76.335 0 q38.1675 -10 76.335 0 t76.335 0 q38.1675 -10 76.335 0 t76.335 0 q38.1675 -10 76.335 0 t76.335 0 q38.1675 -10 76.335 0 t76.335 0 q38.1675 -10 76.335 0 t76.335 0 q38.1675 -10 76.335 0 t76.335 0 q38.1675 -10 76.335 0 t76.335 0 q38.1675 -10 76.335 0 t76.335 0 q38.1675 -10 76.335 0 t76.335 0 V270 H0 Z" fill="#ff4d1f" fill-opacity=".16"/></g>
+<text class="mono" x="40" y="58" font-size="14" fill="#9a9ea8">~/Adarsh-Aravind $ whoami</text>
+<text x="40" y="118" font-size="50" font-weight="700" fill="#e6e8ec" letter-spacing="-1">Hi, I'm <tspan fill="#ff4d1f">Adarsh Aravind</tspan></text>
+<text x="40" y="154" font-size="16" fill="#c8cbd2">AI &amp; ML developer · Data science · Designer — Alappuzha, Kerala</text>
+<text class="mono" x="40" y="196" font-size="18" fill="#c8cbd2" textLength="442.8" lengthAdjust="spacingAndGlyphs">&gt; trains the model. designs what you see.</text>
+<g style="animation:type41 7s infinite"><rect x="40" y="178" width="466.8" height="26" fill="#0c0c0e"/><rect x="41" y="180" width="9" height="20" fill="#ff4d1f" class="blink"/></g>
 </g>
-<rect x=".5" y=".5" width="915" height="269" rx="14" fill="none" stroke="#30363d"/></g>
+<rect x=".5" y=".5" width="915" height="269" rx="14" fill="none" stroke="#26262b"/></g>
 </svg>
