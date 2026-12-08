@@ -27,21 +27,6 @@
 
 <img src="assets/stats.svg" width="100%" alt="GitHub stats and most used languages">
 
-## Contribution trail
-
-<img src="assets/contributions.svg" width="100%" alt="Contribution calendar for the last year">
-
-## Pinned projects
-
-<p>
-  <a href="https://github.com/Adarsh-Aravind/NOVIA"><img src="assets/project-novia.svg" width="49%" alt="NOVIA"></a>
-  <a href="https://github.com/Adarsh-Aravind/TARS"><img src="assets/project-tars.svg" width="49%" alt="TARS"></a>
-  <a href="https://github.com/Adarsh-Aravind/NUEROMESH"><img src="assets/project-nueromesh.svg" width="49%" alt="NUEROMESH"></a>
-  <a href="https://github.com/Adarsh-Aravind/Aviation-Intelligence-RAG"><img src="assets/project-aviation-intelligence-rag.svg" width="49%" alt="Aviation-Intelligence-RAG"></a>
-  <a href="https://github.com/Adarsh-Aravind/BERT-Depression-Detection"><img src="assets/project-bert-depression-detection.svg" width="49%" alt="BERT-Depression-Detection"></a>
-  <a href="https://github.com/Adarsh-Aravind/apex-analog-triggers"><img src="assets/project-apex-analog-triggers.svg" width="49%" alt="apex-analog-triggers"></a>
-</p>
-
 <img src="assets/footer.svg" width="100%" alt="Thanks for stopping by, let's build something">
 
 <p align="center">

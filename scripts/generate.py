@@ -3,7 +3,7 @@
 
 Run it locally (`python scripts/generate.py`) or let the GitHub Action run it
 every day. It needs no packages. Set GITHUB_TOKEN to avoid API rate limits.
-Edit the PROFILE section below to change the words, stack or projects.
+Edit the PROFILE section below to change the words or stack.
 """
 import collections
 import datetime as dt
@@ -29,24 +29,14 @@ STACK = [  # (monogram, name, colour)
     ("FA", "FastAPI", "#26c6a6"), ("Sb", "Supabase", "#3ecf8e"),
 ]
 
-PROJECTS = [  # (repo, short description)
-    ("NOVIA", "Private Android app for two: shared notes, todos, payments and milestones, synced in under two seconds with Supabase."),
-    ("TARS", "Voice and text AI desktop assistant in a floating glass overlay (Alt+Space), running on local LLMs."),
-    ("NUEROMESH", "Local AI 3D generation: turn a prompt, photo or video into a textured 3D mesh with Hunyuan3D."),
-    ("Aviation-Intelligence-RAG", "Ask questions of aviation PDFs and get answers grounded in the text, with page and section citations."),
-    ("BERT-Depression-Detection", "Fine-tuned bert-base-uncased that flags signs of depression in text, with a CLI for real-time inference."),
-    ("apex-analog-triggers", "Turns the Hall-effect WASD keys of an APEX200 keyboard into analog Xbox triggers and steering."),
-]
-
 # ── LOOK ───────────────────────────────────────────────────────────────────
 # Synced with adarsharavind.com (style.css :root): one accent on a near-black ground
 ACCENT = "#ff4d1f"
-BG, CARD, LINE, TEXT, MUTED, LINK = "#0c0c0e", "#141417", "#26262b", "#e6e8ec", "#9a9ea8", "#ff6a42"
+BG, CARD, LINE, TEXT, MUTED = "#0c0c0e", "#141417", "#26262b", "#e6e8ec", "#9a9ea8"
 DIM = "#c8cbd2"
 SANS = "Geist,-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif"
 MONO = "'Geist Mono',ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace"
 W = 916
-LEVELS = ["#1c1c20", "#3d1a10", "#7a2810", "#c23a15", "#ff4d1f"]
 LANG_COLORS = {
     "TypeScript": "#3178c6", "Python": "#3572a5", "JavaScript": "#f1e05a", "Rust": "#dea584",
     "Kotlin": "#a97bff", "Java": "#b07219", "C": "#555555", "C#": "#178600", "HTML": "#e34c26",
@@ -83,12 +73,8 @@ def fetch():
 
     page = get(f"https://github.com/users/{USER}/contributions", raw=True)
     total = re.search(r"([\d,]+)\s+contributions?\s+in the last year", page)
-    days = re.findall(r'data-date="(\d{4}-\d\d-\d\d)"[^>]*?data-level="(\d)"', page)
-    if not days:
-        days = [(d, l) for l, d in re.findall(r'data-level="(\d)"[^>]*?data-date="(\d{4}-\d\d-\d\d)"', page)]
-    if not total or not days:
-        sys.exit("Could not read the contribution calendar; leaving the old SVGs in place.")
-    days.sort()
+    if not total:
+        sys.exit("Could not read the contribution count; leaving the old SVGs in place.")
 
     return {
         "followers": user["followers"],
@@ -97,9 +83,7 @@ def fetch():
         "issues": issues,
         "commits": commits,
         "contributions": total.group(1),
-        "days": days,
         "langs": bytes_by_lang,
-        "repos": {r["name"]: r for r in repos},
     }
 
 
@@ -249,69 +233,6 @@ def stats(d):
     return svg(W, h, title, css, body)
 
 
-def contributions(d):
-    first = dt.date.fromisoformat(d["days"][0][0])
-    offset = (first.weekday() + 1) % 7  # GitHub weeks start on Sunday
-    cols = (offset + len(d["days"]) + 6) // 7
-    grid_w = cols * 16 - 3
-    gx, gy, h = (W - grid_w) / 2, 58, 206
-    css = """
-@keyframes pop{0%,7%,100%{transform:scale(1);filter:brightness(1)}3%{transform:scale(1.45);filter:brightness(2.2)}}
-.c{transform-box:fill-box;transform-origin:center;animation:pop 6s linear infinite}"""
-    cells = []
-    for i, (_, level) in enumerate(d["days"]):
-        k = i + offset
-        col, row = divmod(k, 7)
-        cells.append(f'<rect class="c" x="{gx + col * 16:.0f}" y="{gy + row * 16}" width="13" height="13" rx="3" '
-                     f'fill="{LEVELS[int(level)]}" style="animation-delay:{col * 0.09 + row * 0.012:.3f}s"/>')
-    lx = W - 24 - 5 * 15 - 34
-    legend = [f'<text x="{lx - 8}" y="{h - 20}" font-size="12" fill="{MUTED}" text-anchor="end">Less</text>']
-    for i, c in enumerate(LEVELS):
-        legend.append(f'<rect x="{lx + i * 15}" y="{h - 30}" width="11" height="11" rx="3" fill="{c}"/>')
-    legend.append(f'<text x="{lx + 5 * 15 + 4}" y="{h - 20}" font-size="12" fill="{MUTED}">More</text>')
-    body = (f'<g class="rise"><rect x=".5" y=".5" width="{W - 1}" height="{h - 1}" rx="12" fill="{BG}" stroke="{LINE}"/>'
-            f'<text x="24" y="36" font-size="14" fill="{MUTED}">{d["contributions"]} contributions in the last year</text>'
-            f'{"".join(cells)}{"".join(legend)}</g>')
-    return svg(W, h, f"{d['contributions']} contributions in the last year", css, body)
-
-
-def wrap(text, limit):
-    lines, cur = [], ""
-    for word in text.split():
-        if cur and len(cur) + 1 + len(word) > limit:
-            lines.append(cur)
-            cur = word
-        else:
-            cur = f"{cur} {word}".strip()
-    return lines + [cur]
-
-
-BOOK = "M4 4.5A2.5 2.5 0 0 1 6.5 2H20v15H6.5A2.5 2.5 0 0 0 4 19.5z M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"
-STAR = "12 2 15.1 8.3 22 9.3 17 14.1 18.2 21 12 17.8 5.8 21 7 14.1 2 9.3 8.9 8.3"
-
-
-def project(i, name, desc, repo):
-    w, h = 450, 140
-    lang = (repo or {}).get("language") or "—"
-    stars = (repo or {}).get("stargazers_count", 0)
-    lines = wrap(desc, 56)[:2]
-    star_x = 40 + len(lang) * 7.6 + 18
-    body = (
-        f'<g class="rise" style="animation-delay:{i * 0.12:.2f}s">'
-        f'<rect x=".5" y=".5" width="{w - 1}" height="{h - 1}" rx="12" fill="{CARD}" stroke="{LINE}"/>'
-        f'<path d="{BOOK}" transform="translate(20 22) scale(.67)" fill="none" stroke="{MUTED}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>'
-        f'<text x="46" y="36" font-size="15" font-weight="700" fill="{LINK}">{esc(name)}</text>'
-        f'<rect x="{w - 76}" y="22" width="56" height="20" rx="10" fill="none" stroke="{LINE}"/>'
-        f'<text x="{w - 48}" y="36" font-size="12" fill="{MUTED}" text-anchor="middle">Public</text>'
-        + "".join(f'<text x="20" y="{68 + k * 21}" font-size="14" fill="{MUTED}">{esc(t)}</text>' for k, t in enumerate(lines))
-        + f'<circle cx="25" cy="{h - 25}" r="5" fill="{LANG_COLORS.get(lang, MUTED)}"/>'
-        f'<text x="38" y="{h - 20}" font-size="13" fill="{MUTED}">{esc(lang)}</text>'
-        f'<polygon points="{STAR}" transform="translate({star_x:.0f} {h - 32}) scale(.58)" fill="none" stroke="{MUTED}" stroke-width="2.4" stroke-linejoin="round"/>'
-        f'<text x="{star_x + 18:.0f}" y="{h - 20}" font-size="13" fill="{MUTED}">{stars}</text></g>'
-    )
-    return svg(w, h, f"{name} ({lang}): {desc}", "", body)
-
-
 def footer():
     h = 140
     n = len(SIGN_OFF)
@@ -348,11 +269,8 @@ def main():
         "banner.svg": banner(),
         "stack.svg": stack(),
         "stats.svg": stats(data),
-        "contributions.svg": contributions(data),
         "footer.svg": footer(),
     }
-    for i, (name, desc) in enumerate(PROJECTS):
-        files[f"project-{name.lower()}.svg"] = project(i % 2, name, desc, data["repos"].get(name))
     for name, content in files.items():
         with open(os.path.join(OUT, name), "w", encoding="utf-8", newline="\n") as f:
             f.write(content)
